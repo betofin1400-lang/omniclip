@@ -1,0 +1,22 @@
+// Ejemplo de configuración de Niri para OmniClip.
+// Copia las secciones relevantes en tu `~/.config/niri/config.kdl`.
+
+// Arrancar el daemon al iniciar sesión para que el popup responda instantáneo.
+// Ajusta la ruta al binario si lo instalaste en un lugar distinto.
+spawn-at-startup "/home/USER/.local/bin/omniclip-daemon"
+
+// Binding Super+V — abre (o trae al frente) el popup.
+binds {
+    Mod+V { spawn "/home/USER/.local/bin/omniclip-popup"; }
+}
+
+// Window rule para que el popup respete el tamaño definido y aparezca flotante
+// en la esquina superior-izquierda. No es estrictamente necesario porque
+// OmniClip usa wlr-layer-shell (overlay), pero sirve si por algún motivo
+// el compositor lo promociona a ventana regular.
+window-rule {
+    match app-id="omniclip"
+    default-column-width { fixed 800; }
+    default-floating-position x=40 y=40 relative-to="top-left"
+    open-floating true
+}

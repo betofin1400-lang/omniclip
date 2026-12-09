@@ -1,0 +1,33 @@
+/target
+**/*.rlib
+**/*.rmeta
+
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local data (do not commit)
+*.db
+*.sock
+
+# Grafo de conocimiento graphify: regenerable con `graphify extract .`
+graphify-out/
+
+# Configuración local de asistentes y herramientas
+.claude/
+
+# Temporales de escritura atómica que no deben versionarse
+*.tmp
+
+# Espacio de trabajo interno (notas, diagnósticos, planes)
+.work/
+
+# Auditorías internas de identidad: no se publican con el proyecto
+IDENTITY_AUDIT.md
+IDENTITY_PLAN.md
+MST_AUDIT.md
+GITHUB_CONTRIBUTORS.md
+PERSONAL_REPOS_INVENTORY.md
+REWRITE_LOG.md

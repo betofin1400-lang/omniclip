@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=OmniClip Lector
+GenericName=Markdown Reader
+GenericName[es]=Lector de Markdown
+Comment=Read and edit a Markdown file side by side with its preview; reloads when it changes on disk
+Comment[es]=Lee y edita un Markdown junto a su vista previa; se recarga solo si cambia en disco
+Exec=omniclip-popup --open %f
+Icon=omniclip
+Terminal=false
+NoDisplay=true
+MimeType=text/markdown;text/x-markdown;
+Categories=Utility;TextEditor;
+StartupNotify=false
+StartupWMClass=omniclip-lector

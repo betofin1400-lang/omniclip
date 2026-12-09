@@ -1,0 +1,70 @@
+# OmniClip Configuration
+# Generated automatically by the app
+# Location: ~/.config/omniclip/config.toml
+
+[clipboard]
+# Maximum text items in history (FIFO)
+max_text_items = 100
+# Maximum images to keep (FIFO, files auto-deleted)
+max_images = 5
+# Monitor primary selection (mouse selection in X11/Wayland)
+monitor_primary = true
+
+[vault]
+# Legacy compatibility. Used as the "default" vault path when [vaults] is empty.
+directory = "~/.local/share/omniclip/vault"
+# File extensions to watch and parse (applies to every vault).
+extensions = [".md"]
+
+[vaults]
+# Name of the currently active vault. Only this vault is watched and loaded
+# into RAM. Switching is hot — no daemon restart needed.
+active = "default"
+
+# Each registered vault is a [[vaults.list]] entry.
+# Manage them from Settings → Bóvedas, or from the vault picker in the
+# bottom-left of the status bar.
+[[vaults.list]]
+name = "default"
+path = "~/.local/share/omniclip/vault"
+
+# Example secondary vaults:
+# [[vaults.list]]
+# name = "prompts"
+# path = "~/notes/prompts"
+#
+# [[vaults.list]]
+# name = "SOPORTE"
+# path = "~/work/support-cases"
+
+[ui]
+# Popup size as percentage of screen (0.0 - 1.0)
+width_percent = 0.6
+height_percent = 0.5
+
+# Gap between the popup and the monitor edge, in pixels.
+# These cannot be set from the compositor: in wlr-layer-shell the client owns
+# its margin and size, and niri's layer-rule has no margin option.
+margin_top = 12
+margin_left = 40
+# Only applies when fill_height = true.
+margin_bottom = 12
+
+# Make the popup as tall as the monitor minus margin_top + margin_bottom,
+# ignoring height_px/height_percent. This is the "column" layout: tall and
+# narrow. Pair it with width_px for an exact width.
+#
+#   fill_height = true
+#   margin_top = 15
+#   margin_bottom = 15
+#   width_px = 600
+#
+fill_height = false
+# Auto-close popup after X seconds (0 = disabled)
+auto_close_seconds = 10
+# Show preview panel alongside list
+show_preview = true
+
+[behavior]
+# Hotkey to open popup (informational - configure in Niri)
+hotkey = "Super+V"

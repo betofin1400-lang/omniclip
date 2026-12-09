@@ -1,0 +1,35 @@
+[package]
+name = "omniclip-daemon"
+version.workspace = true
+edition.workspace = true
+description = "Background daemon - clipboard monitoring and storage"
+
+[[bin]]
+name = "omniclip-daemon"
+path = "src/main.rs"
+
+[dependencies]
+omniclip-shared = { path = "../omniclip-shared" }
+wl-clipboard-rs = { workspace = true }
+smithay-clipboard = { workspace = true }
+# wlr-data-control: suscripción event-driven al clipboard (sin polling).
+wayland-client = "0.31"
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+wayland-backend = "0.3"
+rustix = { version = "1", features = ["pipe", "fs", "event"] }
+rusqlite = { workspace = true }
+notify = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio = { workspace = true }
+uds_windows = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+base64 = { workspace = true }
+anyhow = { workspace = true }
+fuzzy-matcher = { workspace = true }
+md5 = { workspace = true }
+# mallopt: limitar las arenas de glibc (ver main.rs::limitar_arenas_malloc).
+libc = "0.2"

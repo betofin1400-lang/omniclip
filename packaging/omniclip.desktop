@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=OmniClip
+GenericName=Clipboard Manager
+Comment=Wayland-native clipboard manager with Markdown vault
+Comment[es]=Gestor de portapapeles + vault Markdown para Wayland
+Exec=omniclip-popup
+Icon=omniclip
+Terminal=false
+Categories=Utility;Office;TextEditor;
+Keywords=clipboard;history;notes;markdown;vault;wayland;clip;paste;
+StartupNotify=false
+StartupWMClass=omniclip
+Actions=new-clip;open-notes;
+
+[Desktop Action new-clip]
+Name=New clip
+Name[es]=Nuevo clip
+Exec=omniclip-popup
+
+[Desktop Action open-notes]
+Name=Notes
+Name[es]=Notas
+Exec=omniclip-popup

@@ -1,0 +1,70 @@
+[workspace]
+members = [
+    "omniclip-shared",
+    "omniclip-daemon",
+    "omniclip-popup",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Clipboard manager + Markdown vault for Wayland"
+
+[workspace.dependencies]
+# Shared
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+dirs = "5"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Daemon
+wl-clipboard-rs = "0.9"
+smithay-clipboard = "0.7"
+rusqlite = { version = "0.32", features = ["bundled", "chrono", "uuid"] }
+notify = "7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tokio = { version = "1", features = ["full"] }
+
+# Popup — egui 0.33 + wayapp (layer-shell nativo + egui-wgpu)
+egui = "0.33.3"
+egui_commonmark = { version = "0.22", features = ["better_syntax_highlighting"] }
+egui-wgpu = "0.33.3"
+wayapp = { path = "third_party/wayapp", version = "0.2.2" }
+
+# Wayland client stack (principalmente transitivo vía wayapp)
+smithay-client-toolkit = "0.20"
+wayland-client = "0.31"
+
+# IPC
+uds_windows = "1"
+
+# Fuzzy search
+fuzzy-matcher = "0.3"
+
+# Utilities
+base64 = "0.22"
+anyhow = "1"
+md5 = "0.7"
+
+# Perfil de distribución: `cargo build --profile dist`.
+# Igual que release pero sin tabla de símbolos: ahorra ~6,4 MB entre los dos
+# binarios (popup 24,6 → 19,6 MB; daemon 7,1 → 5,7 MB).
+#
+# NO se activa en `release` a propósito: strip no reduce la RAM residente
+# —los símbolos no se cargan en memoria— así que no aporta al requisito de
+# consumo, y a cambio deja los backtraces de un panic sin nombres de función.
+# Mientras el proyecto esté en desarrollo activo, esos nombres valen más que
+# los megabytes.
+[profile.dist]
+inherits = "release"
+strip = "symbols"
+
+[patch.crates-io]
+# tablas cuyas celdas se parten en líneas, con filas propias en vez de `egui::Grid` (ver
+# third_party/egui_commonmark, pulldown.rs `table`)
+egui_commonmark = { path = "third_party/egui_commonmark" }

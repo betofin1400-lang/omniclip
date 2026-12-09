@@ -1,0 +1,13 @@
+[package]
+name = "omniclip-shared"
+version.workspace = true
+edition.workspace = true
+description = "Shared types and config for omniclip"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+dirs = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+toml = { workspace = true }

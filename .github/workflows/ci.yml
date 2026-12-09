@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Permisos mínimos: el workflow solo lee el repositorio.
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: fmt + clippy + test + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: System dependencies
+        # libgit2 va vendorizado (cmake + cc); SQLite también (cc).
+        # ashpd usa XDG Desktop Portal, así que no hace falta GTK.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            cmake \
+            pkg-config \
+            libwayland-dev \
+            libxkbcommon-dev \
+            libegl1-mesa-dev \
+            libgl1-mesa-dev
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        # Sin -D warnings: hay deuda de lints previa en el workspace.
+        # El objetivo es activarlo cuando se salde.
+        run: cargo clippy --all-targets
+
+      - name: Tests
+        # Solo pruebas unitarias. La captura, el IPC con el compositor y las
+        # superficies layer-shell necesitan una sesión Wayland real: no hay
+        # compositor en el runner y no se simula uno aquí.
+        # Un test verde NO significa que el compositor esté probado.
+        run: cargo test --all
+
+      - name: Build
+        run: cargo build --all --release

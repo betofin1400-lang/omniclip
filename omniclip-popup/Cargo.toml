@@ -1,0 +1,50 @@
+[package]
+name = "omniclip-popup"
+version.workspace = true
+edition.workspace = true
+description = "Popup UI - search, preview, and selection"
+
+[[bin]]
+name = "omniclip-popup"
+path = "src/main.rs"
+
+[dependencies]
+omniclip-shared = { path = "../omniclip-shared" }
+egui = { workspace = true }
+egui_commonmark = { workspace = true }
+# Partir el markdown en bloques para la vista virtualizada del lector (`vista_md.rs`). Es el
+# mismo pulldown-cmark que ya trae egui_commonmark: no añade crates al árbol.
+pulldown-cmark = { version = "0.13", default-features = false }
+egui_extras = { version = "0.33", features = ["file", "image"] }
+egui-phosphor = "0.11"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+wayapp = { workspace = true }
+smithay-client-toolkit = { workspace = true }
+wayland-client = { workspace = true }
+fuzzy-matcher = { workspace = true }
+uds_windows = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+base64 = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+# Vigía (inotify) de los archivos abiertos en el lector de markdown. Ya lo
+# usa el daemon para el vault: no añade crates nuevos al árbol.
+notify = { workspace = true }
+anyhow = { workspace = true }
+uuid = { workspace = true }
+# File picker nativo. Default features → GTK3 en Linux (cross-Wayland).
+rfd = "0.15"
+regex = "1.10"
+# Syntax highlighting para clips de código. default-features off para no
+# cargar onig/regex pesado; usa fancy-regex que es puro Rust.
+syntect = { version = "5.2", default-features = false, features = ["default-fancy"] }
+# Time-machine local del vault: commits silenciosos al guardar.
+git2 = { version = "0.19", default-features = false, features = ["vendored-libgit2"] }
+# Backend Wayland (necesario para el código generado de protocolos custom)
+wayland-backend = "0.3"
+# mallopt: limitar las arenas de glibc (ver main.rs::limitar_arenas_malloc).
+libc = "0.2"
+# Macros para generar bindings del XML dwl-ipc-v2 (mango/dwl) en compile-time
+wayland-scanner = "0.31"

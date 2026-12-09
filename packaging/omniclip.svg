@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Card background -->
+  <rect x="10" y="8" width="44" height="52" rx="6" ry="6"
+        fill="#1E1E22" stroke="#8CA0F0" stroke-width="2"/>
+  <!-- Clip on top -->
+  <rect x="22" y="4" width="20" height="10" rx="2" ry="2"
+        fill="#1E1E22" stroke="#8CA0F0" stroke-width="2"/>
+  <!-- Content lines -->
+  <rect x="18" y="22" width="28" height="3" rx="1.5" fill="#DCDDDE"/>
+  <rect x="18" y="30" width="22" height="3" rx="1.5" fill="#888A90"/>
+  <rect x="18" y="38" width="25" height="3" rx="1.5" fill="#888A90"/>
+  <!-- Accent dot -->
+  <circle cx="46" cy="50" r="4" fill="#8EBF9C"/>
+</svg>
