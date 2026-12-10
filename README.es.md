@@ -18,6 +18,10 @@ probado y lo que no.
 - **Pro clipboard**: edición inline con syntax highlighting (JSON/XML/SQL/shell), formatear JSON con un clic, auto-save, tags con colores, deduplicación.
 - **Time-machine opcional**: cada guardado de nota puede commitearse silenciosamente a un `git` local del vault (100% offline, opt-in).
 
+![Ventana principal de OmniClip: barra de búsqueda, lista de clips recientes y vista previa de un JSON](assets/screenshots/omniclip-main.png)
+
+<p align="center"><sub>Historial del portapapeles con búsqueda, un clip JSON seleccionado y su vista previa.</sub></p>
+
 ## Arquitectura
 
 ```
@@ -35,12 +39,12 @@ probado y lo que no.
                   └─────────────┘
 ```
 
-- **`omniclip-daemon`**: escucha clipboard vía `zwlr_data_control_v1` (event-driven) con fallback a `wl-paste` polling si el compositor no lo soporta. Persiste en `~/.local/share/omniclip/history.db`. Vigila el vault con `notify`. Expone IPC en `~/.local/share/omniclip/daemon.sock`.
+- **`omniclip-daemon`**: escucha clipboard vía `zwlr_data_control_v1` (event-driven) con fallback a `wl-paste` polling si el compositor no lo soporta. Persiste en `~/.local/share/omniclip/history.db`. Vigila el vault con `notify`. Expone IPC en `~/.local/share/omniclip/omniclip.sock`.
 - **`omniclip-popup`**: UI en `egui` 0.33 sobre `wayapp` (layer-shell + wgpu). Al lanzarse, si ya hay instancia viva envía `SHOW` y sale. Al ocultarse, no se destruye — se empuja off-screen y se libera el teclado; el `wgpu` state sobrevive. Cachea un layer-surface por monitor: la primera vez en un output tarda ~60 ms; todas las siguientes ~2 ms.
 
-## Features
+## Funcionalidades
 
-### Clipboard
+### Portapapeles
 - Historial persistente con búsqueda fuzzy, pin/unpin, delete, contador de uso.
 - **Captura event-driven** vía `zwlr_data_control_v1`: cada cambio de selección dispara una lectura inmediata. Si el compositor no soporta el protocolo, se usa polling `wl-paste` cada 500 ms.
 - Texto (UTF-8 robusto con fallback latin-1) e imágenes PNG.
@@ -50,7 +54,7 @@ probado y lo que no.
 - **Nuevos clips manuales** con auto-focus; auto-delete si siguen vacíos tras 60 s.
 - **Suppress de duplicados**: al copiar un buffer editado, el daemon ignora la próxima captura que coincida.
 
-### Notes (vault Markdown)
+### Notas (vault Markdown)
 - **Multi-vault estilo Obsidian**: registra varias bóvedas en `Settings → Bóvedas` y cambia entre ellas desde el selector inferior izquierdo del status bar (popover con la lista + "Administrar bóvedas…"). Solo la bóveda activa se observa, escanea y carga en RAM — las demás existen como metadata pura hasta que las activas. Cambiar de bóveda es hot-swap: el daemon evicta los blocks de la saliente del SQLite, dropea su inotify watcher, y rescanea la nueva en background sin reiniciar.
 - Raíz por defecto en `~/.local/share/omniclip/vault` (auto-creada). Puedes añadir cualquier carpeta con `.md` como bóveda extra.
 - Árbol recursivo con crear/renombrar/borrar/mover.
@@ -63,6 +67,10 @@ probado y lo que no.
 - **Autosave configurable** (0 = manual con `Ctrl+S`).
 - **Time-machine local (opt-in)**: cada save genera un commit silencioso en `{vault}/.git`. 100% offline vía `libgit2` vendored, ejecutado en thread aparte para no bloquear el UI. Respeta vaults que ya son repos reales (si hay remotes, se deshabilita automáticamente). Ver historial y restaurar versiones anteriores desde `Ctrl+P → Ver historial de archivo`.
 
+![Vista de notas de OmniClip: la nota Bienvenida renderizada en Markdown](assets/screenshots/omniclip-notes.png)
+
+<p align="center"><sub>El vault Markdown: una nota abierta en la vista de notas.</sub></p>
+
 ### Lector de Markdown (`--open`)
 - `omniclip-popup --open archivo.md` abre el archivo en una **ventana normal** (no el popup de capa): el compositor la gestiona como cualquier app y se puede dejar abierta. `app_id` = `omniclip-lector`, para reglas del compositor.
 - Abre con **editor y vista previa lado a lado** (tablas, código resaltado, encabezados, enlaces); la barra superior cambia a solo editor o solo vista.
@@ -71,7 +79,7 @@ probado y lo que no.
 - Vive en el mismo proceso que el popup (se le pide `OPEN <ruta>` por el socket de instancia única): comparte el dispositivo de GPU y la caché de syntect, en vez de levantar otro proceso.
 - `packaging/omniclip-lector.desktop` lo registra para `text/markdown` en «Abrir con». No se marca como predeterminado; para hacerlo: `xdg-mime default omniclip-lector.desktop text/markdown`.
 
-### Tags
+### Etiquetas
 - Paleta curada por defecto — `personal`, `trabajo`, `soporte`, `dev`, `prompt`, `url`.
 - Config persistente en `~/.config/omniclip/tags.json`. Editable desde el panel Settings o `Ctrl+P → Gestionar tags`.
 - Pills con borde + relleno semitransparente, visibles en la lista de clips.
@@ -83,7 +91,7 @@ probado y lo que no.
 - `Ctrl+Shift+F` — Búsqueda global unificada sobre clips + notas, con **toggle `.*` para regex** (case-insensitive, error hint si el patrón es inválido).
 - **Graph view** — force-directed layout de enlaces `[[nota]]`, drag de nodos, click para abrir.
 
-### Multi-monitor
+### Multimonitor
 - El popup aparece en el monitor activo del compositor: en Niri consulta `niri msg --json focused-output`; en Umbriel, `umbriel outputs --json` (busca `focused: true`).
 - Desde `Settings → Apariencia` puedes fijarlo en un output concreto (ej. `DP-1`).
 - **Hot-unplug tolerante**: si desconectas un monitor (ej. cierras la laptop), la surface cacheada se invalida y el siguiente show crea una nueva en el output disponible.
@@ -108,9 +116,9 @@ probado y lo que no.
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Normas de convivencia |
 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Licencias de lo que no es nuestro |
 
-## Install
+## Instalación
 
-### One-liner (recomendado)
+### Instalación en una línea (recomendado)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/betofin1400-lang/omniclip/main/scripts/install.sh | bash
@@ -128,7 +136,7 @@ El script:
 
 Compositor Wayland con `wlr-layer-shell`. Ver [compatibilidad](#compatibilidad).
 Para clipboard event-driven también se requiere `zwlr_data_control_v1` (soportado por todos los wlroots-based). Si falta, OmniClip cae automáticamente a polling vía `wl-paste`.
-Rust stable 1.80+ (instálalo desde [rustup.rs](https://rustup.rs)).
+Rust stable 1.85+ (instálalo desde [rustup.rs](https://rustup.rs)).
 
 Dependencias del sistema (según tu distro):
 
@@ -170,7 +178,7 @@ bindsym $mod+v exec ~/.local/bin/omniclip-popup
 bind = SUPER, V, exec, ~/.local/bin/omniclip-popup
 ```
 
-### Build manual (sin script)
+### Compilación manual (sin script)
 
 ```bash
 git clone https://github.com/betofin1400-lang/omniclip.git
@@ -190,7 +198,7 @@ install -m 0755 target/release/omniclip-daemon target/release/omniclip-popup ~/.
 
 Re-corre el one-liner. El script detecta el repo existente y hace `fetch` + `reset --hard origin/main` + rebuild.
 
-## Keybindings
+## Atajos de teclado
 
 ### Globales
 | Tecla | Acción |
@@ -203,7 +211,7 @@ Re-corre el one-liner. El script detecta el repo existente y hace `fetch` + `res
 | `Ctrl+B` | Toggle sidebar de notas |
 | `Ctrl+Shift+Z` | Toggle Zen mode |
 
-### Panel Clipboard
+### Panel de portapapeles
 | Tecla | Acción |
 |---|---|
 | `Enter` | Copiar clip seleccionado y ocultar |
@@ -212,13 +220,17 @@ Re-corre el one-liner. El script detecta el repo existente y hace `fetch` + `res
 | `Ctrl+Shift+P` | Pin/Unpin |
 | `Ctrl+Shift+D` | Delete |
 
-### Panel Notes
+### Panel de notas
 | Tecla | Acción |
 |---|---|
 | `Ctrl+S` | Guardar nota |
 | `Ctrl+B` | Toggle sidebar |
 
 ## Configuración
+
+![Ajustes de OmniClip: comportamiento, tipografía y selección de monitor](assets/screenshots/omniclip-settings.png)
+
+<p align="center"><sub>Ajustes: comportamiento, tipografía y selección de monitor.</sub></p>
 
 `~/.config/omniclip/config.toml`:
 
@@ -273,7 +285,7 @@ delete           = "Ctrl+Shift+D"
 save_note        = "Ctrl+S"
 ```
 
-## Data paths
+## Rutas de datos
 
 | Archivo | Uso |
 |---|---|
@@ -283,21 +295,18 @@ save_note        = "Ctrl+S"
 | `~/.local/share/omniclip/vault/.git/` | Time-machine local (si está habilitado) |
 | `~/.local/share/omniclip/vault/_templates/` | Templates para `Ctrl+P → Insertar template` |
 | `~/.local/share/omniclip/images/` | PNGs capturadas |
-| `~/.local/share/omniclip/daemon.sock` | IPC daemon ↔ popup |
-| `~/.local/share/omniclip/popup.sock` | Single-instance signaling |
+| `~/.local/share/omniclip/omniclip.sock` | IPC daemon ↔ popup |
+| `~/.local/share/omniclip/popup.sock` | Señalización de instancia única |
 | `~/.config/omniclip/tags.json` | Config de tags |
 | `~/.config/omniclip/config.toml` | Config general |
 
-## Dev
+## Desarrollo
+
+Guía completa en [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ```bash
-# Build optimizado
 cargo build --release
-
-# Formateo
-cargo fmt
-
-# Logs al ejecutar
+cargo fmt --all
 RUST_LOG=info ./target/release/omniclip-daemon
 RUST_LOG=info ./target/release/omniclip-popup
 ```
@@ -324,6 +333,11 @@ En los compositores sin ruta propia, el popup abre en el monitor que indique
 **Alpha — uso diario**. Probado en Niri, Umbriel, Hyprland y Mango. Bugs y feedback bienvenidos.
 Ver [CHANGELOG.md](CHANGELOG.md) para cambios y [ROADMAP.md](ROADMAP.md) para lo que está planificado.
 
-## License
+## Contribuyendo
 
-MIT — ver [LICENSE](LICENSE).
+Lee [CONTRIBUTING.md](CONTRIBUTING.md). Problemas de seguridad: [SECURITY.md](SECURITY.md).
+La participación se rige por el [Código de Conducta](CODE_OF_CONDUCT.md).
+
+## Licencia
+
+MIT — ver [LICENSE](LICENSE) y [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

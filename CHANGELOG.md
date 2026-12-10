@@ -1,19 +1,27 @@
 # Changelog
 
-All notable changes to this project will be documented here.
+All notable changes to this project are documented here. No GitHub Release has
+been published. The repository became public on 2026-12-09 with a single initial
+commit.
 
 ## [Unreleased]
 
+Changes already present in the current code and in the initial public commit, but
+not part of any tagged version or GitHub Release.
+
 ### Added
-- Documentación para contribuidores: arquitectura, desarrollo, contribución,
-  roadmap, soporte, seguridad, código de conducta y avisos de terceros.
-- CI con formato, lints, pruebas y compilación en cada push y PR.
+- Dependency license inventory (`THIRD_PARTY_LICENSES.html`), original license
+  texts for the fonts embedded in the binary (`third_party/fonts/`) and updated
+  third-party notices.
+- Contributor documentation: architecture, development, contributing, roadmap,
+  support, security, code of conduct and third-party notices.
+- CI with formatting, lints, tests and build on every push and PR.
 
 ### Changed
-- La compatibilidad del README distingue lo probado (Niri, Umbriel, Hyprland,
-  Mango) de lo que solo usa `wlr-layer-shell` (Sway, wayfire, river).
-- Se retira el bloque de donaciones de Ajustes: no había página de patrocinio
-  activa y el enlace llevaba al perfil.
+- README compatibility now separates what is tested (Niri, Umbriel, Hyprland,
+  Mango) from what only uses `wlr-layer-shell` (Sway, wayfire, river).
+- The donations block was removed from Settings: there was no active sponsorship
+  page and the link led to the profile.
 
 ### Security
 - The data directory is created with `0700` and history, caches, images, config,
@@ -29,7 +37,8 @@ All notable changes to this project will be documented here.
 
 ## [0.1.0] — 2026-04-20
 
-First public release.
+First development snapshot, committed as `Initial commit: OmniClip v0.1.0`.
+It was never published as a GitHub Release; the repository was still private.
 
 ### Core
 - Wayland-native popup via `wlr-layer-shell` (wrapped by `wayapp`), no X11.

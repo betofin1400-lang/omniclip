@@ -23,6 +23,10 @@ window, built for modern Wayland compositors via `wlr-layer-shell`.
 - **Optional time machine**: every note save can be silently committed to a local
   git repo inside the vault (100% offline, opt-in).
 
+![OmniClip main window: search bar, list of recent clips and a JSON preview](assets/screenshots/omniclip-main.png)
+
+<p align="center"><sub>Clipboard history with search, a JSON clip selected and its preview.</sub></p>
+
 ## Architecture
 
 ```
@@ -77,6 +81,10 @@ Spanish documentation: [README.es.md](README.es.md).
 - Persistent tabs, breadcrumbs, CommonMark preview, backlinks.
 - `[[link]]` graph view.
 - Optional local git time machine.
+
+![OmniClip notes view: the Bienvenida note rendered as Markdown](assets/screenshots/omniclip-notes.png)
+
+<p align="center"><sub>The Markdown vault: a note opened in the Notes view.</sub></p>
 
 ### Reader window
 - `omniclip-popup --open file.md` opens a normal window (`app_id =
@@ -196,6 +204,10 @@ Generated at `~/.config/omniclip/config.toml`. Start from
 - `[ui] width_percent`, `height_percent`, `margin_top`, `margin_left`,
   `fill_height`, `width_px`
 
+![OmniClip settings: general behaviour, font size and monitor selection](assets/screenshots/omniclip-settings.png)
+
+<p align="center"><sub>Settings: behaviour, typography and monitor selection.</sub></p>
+
 ## Data paths
 
 | Path | Contents |
@@ -205,8 +217,11 @@ Generated at `~/.config/omniclip/config.toml`. Start from
 | `~/.local/share/omniclip/history.db` | Clipboard history |
 | `~/.local/share/omniclip/images/` | Captured images |
 | `~/.local/share/omniclip/omniclip.sock` | IPC socket |
+| `~/.local/share/omniclip/popup.sock` | Single-instance signalling |
 | `~/.local/share/omniclip/items.cache.json` | Cold-start cache |
 | `~/.local/share/omniclip/vault/` | Default vault |
+| `~/.local/share/omniclip/vault/.git/` | Local time machine, if enabled |
+| `~/.local/share/omniclip/vault/_templates/` | Note templates for the palette |
 
 Data files are created with `0600` and directories with `0700`. If you have data
 from an older version, it is fixed on the next daemon start.

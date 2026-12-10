@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Third-party licenses — OmniClip</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 68rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { background: #f3f3f6; position: sticky; top: 0; }
+  h2 { margin-top: 2.5rem; border-top: 1px solid #ccc; padding-top: 1rem; }
+  pre { white-space: pre-wrap; background: #f6f6f8; padding: 1rem; font-size: .82rem; }
+  code { background: #f0f0f4; padding: .1rem .3rem; }
+  .note { background: #fff8e1; border-left: 4px solid #e0b000; padding: .8rem 1rem; }
+</style>
+</head>
+<body>
+<h1>Third-party licenses — OmniClip</h1>
+<p>Generated with <code>cargo-about</code> from the resolved dependency graph
+(<code>Cargo.lock</code>), excluding build and development dependencies that are
+not linked into the distributed binaries.</p>
+
+<p class="note">Vendored crates and embedded fonts are documented separately in
+<code>THIRD_PARTY_NOTICES.md</code> and <code>third_party/fonts/</code>. This file
+covers the Rust dependencies resolved by Cargo.</p>
+
+<h2>Index</h2>
+<table>
+<thead>
+<tr><th>Dependency</th><th>Version</th><th>License</th><th>Project</th></tr>
+</thead>
+<tbody>
+{{#each licenses}}
+  {{#each used_by}}
+  <tr>
+    <td>{{crate.name}}</td>
+    <td>{{crate.version}}</td>
+    <td><code>{{../id}}</code></td>
+    <td>{{#if crate.repository}}<a href="{{crate.repository}}">{{crate.repository}}</a>{{else}}—{{/if}}</td>
+  </tr>
+  {{/each}}
+{{/each}}
+</tbody>
+</table>
+
+<h2>License texts</h2>
+
+{{#each licenses}}
+<section>
+  <h2>{{name}}</h2>
+  <p><code>{{id}}</code></p>
+  <pre>{{text}}</pre>
+  <h3>Used by</h3>
+  <ul>
+  {{#each used_by}}
+    <li>{{crate.name}} {{crate.version}}{{#if crate.repository}} — {{crate.repository}}{{/if}}</li>
+  {{/each}}
+  </ul>
+</section>
+{{/each}}
+
+</body>
+</html>
