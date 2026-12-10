@@ -34,8 +34,8 @@ path = "~/.local/share/omniclip/vault"
 # path = "~/notes/prompts"
 #
 # [[vaults.list]]
-# name = "SOPORTE"
-# path = "~/work/support-cases"
+# name = "personal"
+# path = "~/notes/personal"
 
 [ui]
 # Popup size as percentage of screen (0.0 - 1.0)

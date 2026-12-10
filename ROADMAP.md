@@ -53,7 +53,7 @@ Real debt, not a wish list:
 4. **History is not encrypted.**
 5. **Lint debt.** `cargo clippy` accumulates warnings, mostly style. CI does not
    block on them.
-6. **No compositor integration tests.** The 49 unit tests do not prove
+6. **No compositor integration tests.** The 50 unit tests do not prove
    compatibility.
 7. **Language.** The UI and code comments are Spanish; there is no
    internationalization.
